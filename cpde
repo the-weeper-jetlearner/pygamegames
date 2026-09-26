@@ -1,0 +1,61 @@
+import pygame
+import random
+import os
+
+pygame.init()
+
+WIDTH = 1024
+HEIGHT = 572
+running = True
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+clock = pygame.time.Clock()
+game = True
+
+bg = pygame.image.load("8cc3788c-7ddf-43f6-8459-2897928337aa.jpg")
+bg = pygame.transform.scale(bg,(1024,1000))
+frame1 = pygame.image.load("flappy1.png")
+frame2 = pygame.image.load("flappy2.png")
+frame3 = pygame.image.load("flappy3.png")
+frame123 = [frame1, frame2, frame3]
+restart = pygame.image.load("restart.png")
+ground = pygame.image.load("ground.png")
+ground = pygame.transform.scale(ground, (1600, 100))
+pipe_img = pygame.image.load("pipe.png")
+
+ground_y = 0
+restart_rect = restart.get_rect(center=(WIDTH // 2, HEIGHT // 2 + 80))
+
+
+font_path = pygame.font.match_font("consolas") or pygame.font.match_font("Courier New")
+font = pygame.font.Font(font_path, 36)
+font_large = pygame.font.Font(font_path, 54)
+
+score = 0
+high_score = 0
+
+
+
+
+
+
+
+
+
+while running:
+    clock.tick(60)
+    
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+
+    screen.blit(bg, (0, ground_y))
+    if game == True:
+
+        ground_y += 1
+        if ground_y > 50:
+            ground_y = -400
+
+    pygame.display.flip()
+
+pygame.quit()
